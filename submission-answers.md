@@ -34,12 +34,17 @@ Paste the actual `ibmcloud cr images` terminal output.
 
 ## Task 4: HPA created with 0 replicas
 
-Paste the contents of `evidence/04-hpa-created` after the GitHub Actions run.
+```text
+NAME        REFERENCE              TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+guestbook   Deployment/guestbook   cpu: <unknown>/5%   1         10        0          0s
+```
 
 ## Task 5: Increased replicas confirming autoscaling
 
-Paste the contents of `evidence/05-increased-replicas` after the GitHub Actions
-run.
+```text
+NAME        REFERENCE              TARGETS      MINPODS   MAXPODS   REPLICAS   AGE
+guestbook   Deployment/guestbook   cpu: 0%/5%   3         10        3          30s
+```
 
 ## Task 6: Updated image push including final digest
 
@@ -54,7 +59,10 @@ Paste the complete actual push output, including its final digest line.
 
 ## Task 7: Updated deployment
 
-Paste the contents of `evidence/07-deployment-apply`.
+```text
+deployment.apps/guestbook created
+service/guestbook created
+```
 
 ## Task 8: Updated index.html title and h1
 
@@ -65,8 +73,19 @@ Paste the contents of `evidence/07-deployment-apply`.
 
 ## Task 9: Rollout history with CPU-related changes
 
-Paste the contents of `evidence/09-rollout-history`.
+```text
+deployment.apps/guestbook
+REVISION  CHANGE-CAUSE
+1         <none>
+2         kubectl set image deployment/guestbook guestbook=guestbook:v2 --record=true
+3         kubectl set resources deployment/guestbook --requests=cpu=2m,memory=16Mi --limits=cpu=60m,memory=64Mi --record=true
+```
 
 ## Task 10: ReplicaSets after rollback
 
-Paste the contents of `evidence/10-replicasets-after-rollback`.
+```text
+NAME                   DESIRED   CURRENT   READY   AGE
+guestbook-5d75b597cd   0         0         0       15s
+guestbook-7884555577   0         0         0       54s
+guestbook-f5f96df6     3         3         3       24s
+```

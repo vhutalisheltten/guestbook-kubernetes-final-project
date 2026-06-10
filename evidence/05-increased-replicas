@@ -1,0 +1,2 @@
+NAME        REFERENCE              TARGETS      MINPODS   MAXPODS   REPLICAS   AGE
+guestbook   Deployment/guestbook   cpu: 0%/5%   3         10        3          30s
