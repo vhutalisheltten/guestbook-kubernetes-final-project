@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guestbook – v2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Kubernetes Guestbook</p>
+    <h1>Guestbook – v2</h1>
+    <p>Leave a message for everyone visiting this cloud-native guestbook.</p>
+    <form id="guestbook-form">
+      <label for="message">Your message</label>
+      <div class="form-row">
+        <input id="message" maxlength="120" required placeholder="Write something kind...">
+        <button type="submit">Sign</button>
+      </div>
+    </form>
+    <ul id="entries" aria-live="polite"></ul>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
